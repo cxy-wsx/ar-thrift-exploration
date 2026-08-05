@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>AR勤俭探秘区</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== 首页 ===== -->
+  <div id="screen-home" class="screen active">
+    <div class="home-logo">🌿</div>
+    <h1 class="home-title">AR勤俭探秘区</h1>
+    <p class="home-subtitle">勤俭节约传统美德AR互动体验</p>
+    <div class="home-intro">
+      <p>通过AR增强现实技术，探索勤俭节约的传统美德<br>扫描标记 · 观看3D场景 · 答题闯关 · 收集徽章</p>
+    </div>
+    <div class="home-buttons">
+      <button class="btn btn-primary btn-large" id="btn-start">开始探秘</button>
+      <button class="btn btn-secondary" id="btn-go-collection">我的徽章</button>
+      <button class="btn btn-secondary" id="btn-go-markers">查看标记卡</button>
+    </div>
+  </div>
+
+  <!-- ===== 站点地图 ===== -->
+  <div id="screen-map" class="screen">
+    <div class="navbar">
+      <button class="btn-back" data-back="home">←</button>
+      <h2>选择探秘站点</h2>
+    </div>
+    <div class="map-content">
+      <div class="progress-section">
+        <div class="progress-label">
+          <span>探秘进度</span>
+          <span id="progress-text">0 / 5</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div class="station-grid" id="station-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== AR屏幕 ===== -->
+  <div id="screen-ar" class="screen">
+    <div class="navbar">
+      <button class="btn-back" data-back="map">←</button>
+      <h2 id="ar-station-name">AR探秘</h2>
+    </div>
+    <div class="ar-mode-toggle">
+      <button class="mode-btn active" id="mode-ar">摄像头AR</button>
+      <button class="mode-btn" id="mode-demo">演示模式</button>
+    </div>
+    <div id="ar-container"></div>
+    <div class="ar-scan-hint" id="ar-scan-hint">
+      <div class="scan-frame">📷</div>
+      <p>将摄像头对准标记卡<br>或点击「演示模式」体验</p>
+    </div>
+    <div class="ar-marker-found" id="ar-marker-found" style="display:none;">已识别标记</div>
+    <div class="ar-overlay" id="ar-overlay" style="display:none;">
+      <h3 class="ar-station-title" id="ar-overlay-title"></h3>
+      <p class="ar-story" id="ar-story-text"></p>
+      <div class="ar-actions">
+        <button class="btn btn-primary" id="btn-quiz">开始答题</button>
+        <button class="btn btn-secondary" id="btn-back-ar">返回</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 答题屏幕 ===== -->
+  <div id="screen-quiz" class="screen">
+    <button class="btn-back" data-back="map" id="quiz-back" style="position:absolute;top:16px;left:16px;z-index:10;">←</button>
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <div class="quiz-station-tag" id="quiz-station-tag"></div>
+        <h3 class="quiz-title">知识问答</h3>
+      </div>
+      <div class="quiz-card">
+        <p class="quiz-question" id="quiz-question"></p>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <button class="btn btn-primary quiz-next-btn" id="quiz-next-btn" style="display:none;">领取徽章</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 徽章收集 ===== -->
+  <div id="screen-collection" class="screen">
+    <div class="navbar">
+      <button class="btn-back" data-back="home">←</button>
+      <h2>我的徽章</h2>
+    </div>
+    <div class="collection-content">
+      <div class="collection-summary">
+        <h3>已收集徽章</h3>
+        <div class="collection-count">
+          <span id="badge-count">0</span><small> / 5</small>
+        </div>
+      </div>
+      <div class="badge-grid" id="badge-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== 完成屏幕 ===== -->
+  <div id="screen-complete" class="screen">
+    <div class="complete-icon">🏆</div>
+    <h1 class="complete-title" id="complete-title"></h1>
+    <p class="complete-subtitle">勤俭小达人</p>
+    <p class="complete-message" id="complete-message"></p>
+    <div class="complete-badges" id="complete-badges"></div>
+    <div class="home-buttons">
+      <button class="btn btn-primary btn-large" id="btn-restart">重新探秘</button>
+      <button class="btn btn-secondary" id="btn-view-badges">查看徽章</button>
+    </div>
+  </div>
+
+  <!-- ===== 标记卡展示 ===== -->
+  <div id="screen-markers" class="screen">
+    <div class="navbar">
+      <button class="btn-back" data-back="home">←</button>
+      <h2>AR标记卡</h2>
+    </div>
+    <div class="markers-content">
+      <div class="markers-info">
+        <p>打印以下标记卡或在大屏幕上显示，用手机摄像头扫描即可触发AR内容。也可在AR界面点击「演示模式」无需标记直接体验3D场景。</p>
+      </div>
+      <div class="marker-grid" id="marker-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== Toast 提示 ===== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== 加载遮罩 ===== -->
+  <div class="loading-overlay hidden" id="loading-overlay">
+    <div style="text-align:center;">
+      <div class="loading-spinner"></div>
+      <p class="loading-text" id="loading-text">加载中...</p>
+    </div>
+  </div>
+
+  <!-- ===== 脚本 ===== -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/collection.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/ar-manager.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
